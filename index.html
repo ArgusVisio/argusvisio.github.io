@@ -2,12 +2,13 @@
 <html lang="de" class="no-js">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ArgusVisio · Das Risiko jeder Lkw-Tour, bevor sie losfährt</title>
 <meta name="description" content="ArgusVisio bewertet Lkw-Routen in Deutschland aus offenen Daten zu Brücken, Unfällen, Baustellen und Wetter mit einem Label von A bis E. Studentisches Gründungsprojekt im Wettbewerb 5-Euro-Business.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
-<script>document.documentElement.className = 'js';</script>
+<script src="site.js"></script>
 </head>
 <body>
 
@@ -289,47 +290,5 @@
     </div>
   </div>
 </footer>
-
-<script>
-// Hero clip: no autoplay for visitors who prefer reduced motion
-(() => {
-  const v = document.getElementById('hero-video');
-  const still = matchMedia('(prefers-reduced-motion: reduce)');
-  const apply = () => { if (still.matches) { v.pause(); v.removeAttribute('autoplay'); v.controls = true; } else { v.play().catch(() => {}); } };
-  apply();
-  still.addEventListener('change', apply);
-})();
-// Perspective tabs: one panel visible, linkable via #fahrer etc. Without JavaScript all panels show.
-(() => {
-  const tabs = [...document.querySelectorAll('[role="tab"]')];
-  const panels = tabs.map((t) => document.getElementById(t.getAttribute('aria-controls')));
-  const show = (id, focus) => {
-    tabs.forEach((t, i) => {
-      const on = panels[i].id === id;
-      t.setAttribute('aria-selected', String(on));
-      t.tabIndex = on ? 0 : -1;
-      panels[i].hidden = !on;
-      if (on && focus) t.focus();
-    });
-  };
-  tabs.forEach((t, i) => {
-    t.addEventListener('click', () => { show(panels[i].id); history.replaceState(null, '', '#' + panels[i].id); });
-    t.addEventListener('keydown', (e) => {
-      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
-      if (d) show(panels[(i + d + tabs.length) % tabs.length].id, true);
-    });
-  });
-  const fromHash = () => {
-    const id = location.hash.slice(1);
-    if (panels.some((p) => p.id === id)) {
-      show(id);
-      document.getElementById('perspektiven').scrollIntoView();
-    }
-  };
-  show(panels[0].id);
-  fromHash();
-  window.addEventListener('hashchange', fromHash);
-})();
-</script>
 </body>
 </html>

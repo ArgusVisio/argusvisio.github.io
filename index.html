@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de">
+<html lang="de" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,6 +7,7 @@
 <meta name="description" content="ArgusVisio bewertet Lkw-Routen in Deutschland aus offenen Daten zu Brücken, Unfällen, Baustellen und Wetter mit einem Label von A bis E. Studentisches Gründungsprojekt im Wettbewerb 5-Euro-Business.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
+<script>document.documentElement.className = 'js';</script>
 </head>
 <body>
 
@@ -14,10 +15,10 @@
   <div class="wrap">
     <a class="brand" href="#"><img src="img/argusvisio-mark.svg" alt="">ArgusVisio</a>
     <nav>
-      <a href="#problem">Problem</a>
-      <a href="#loesung">Lösung</a>
-      <a href="#vision">Vision</a>
-      <a href="#team">Team</a>
+      <a href="#perspektiven">Perspektiven</a>
+      <a href="#video">Video</a>
+      <a href="#modell">Geschäftsmodell</a>
+      <a href="#annahmen">Annahmen</a>
       <a class="btn ghost" href="/argus-demo/">Demo</a>
     </nav>
   </div>
@@ -29,9 +30,9 @@
     <div>
       <p class="eyebrow">Sicherheitsscore für Lkw-Routen</p>
       <h1>ArgusVisio</h1>
-      <p class="lead">Wir zeigen Disponenten das Risiko jeder Lkw-Tour, bevor sie losfährt.</p>
+      <p class="lead">Wir zeigen das Risiko jeder Lkw-Tour, bevor sie losfährt.</p>
       <a class="btn primary" href="/argus-demo/">Demo ausprobieren</a>
-      <a class="btn ghost" href="#mitmachen">Gespräch anbieten</a>
+      <a class="btn ghost" href="#gespraech">Gespräch anbieten</a>
       <div class="grades" aria-hidden="true">
         <span style="background:var(--a)"></span><span style="background:var(--b)"></span><span style="background:var(--c)"></span><span style="background:var(--d)"></span><span style="background:var(--e)"></span>
       </div>
@@ -45,29 +46,127 @@
     <p class="eyebrow">Problem</p>
     <h2>Touren werden nach Zeit und Kosten geplant. Das Risiko sieht niemand.</h2>
     <div class="cards3">
-      <div class="card"><div class="num">2.282</div><p>Teilbauwerke an Bundesfernstraßen mit Zustandsnote ab 3,0</p></div>
-      <div class="card"><div class="num">270.000</div><p>Unfälle mit Personenschaden pro Jahr, Lkw an 4,1 % beteiligt</p></div>
-      <div class="card"><div class="num">2.400</div><p>Baustellenmeldungen gleichzeitig auf 111 Autobahnen</p></div>
+      <div class="card top-line"><div class="num">2.282</div><p>Teilbauwerke an Bundesfernstraßen mit Zustandsnote ab 3,0</p><p class="src">BASt Brückenstatistik, Stand 1.3.2026</p></div>
+      <div class="card top-line"><div class="num">270.000</div><p>Unfälle mit Personenschaden pro Jahr, Lkw an 4,1 % beteiligt</p><p class="src">Unfallatlas 2023 bis 2025</p></div>
+      <div class="card top-line"><div class="num">2.400</div><p>Baustellenmeldungen gleichzeitig auf 111 Autobahnen</p><p class="src">Autobahn-API, Abruf 17.11.2026</p></div>
     </div>
-    <p class="small" style="margin-top:18px">Die Daten sind offen, aber auf mehrere Portale verteilt und ohne Bezug zur Route.
-      Quellen: BASt Brückenstatistik Stand 1.3.2026, Unfallatlas 2023 bis 2025, Autobahn-API am 17.11.2026.</p>
+    <p class="note" style="margin-top:18px">Die Daten sind offen, aber auf mehrere Portale verteilt und ohne Bezug zur Route.</p>
   </div>
 </section>
 
-<section id="loesung" class="alt">
+<section id="perspektiven" class="alt">
   <div class="wrap">
-    <div class="solution">
-      <p class="eyebrow">Lösung</p>
-      <h2>Eine Route, ein Label, die kritischen Stellen</h2>
-      <p>ArgusVisio legt die Route über offene amtliche Daten und Echtzeitdaten und verdichtet sie zu einem Label von A bis E, wie beim Energielabel.</p>
-      <ul class="check">
-        <li>Brückenzustand, Unfallschwerpunkte, Baustellen und Sperrungen, Wetterwarnungen</li>
-        <li>Kuppen, Kurven und Gegenlicht für die gewählte Abfahrtszeit</li>
-        <li>Fahrzeugprüfung nach Höhe, Gewicht, Breite und Lkw-Verbot</li>
-        <li>Pausenplanung nach Lenkzeit mit Lkw-Parkplätzen der Autobahn GmbH</li>
-        <li>Streckenbericht zum Drucken als Nachweis der Prüfung</li>
-      </ul>
-      <a class="btn primary" href="/argus-demo/">Demo öffnen</a>
+    <p class="eyebrow">Eine Route, vier Perspektiven</p>
+    <h2>Die Daten bleiben gleich. Die Frage ändert sich.</h2>
+    <div class="routebar">
+      <span class="lbl">Route</span>
+      <strong>Hamburg Hafen → München</strong>
+      <span class="grade">E</span>
+      <span>23 ± 4 · 784 km</span>
+      <span class="stand">Demo, Stand 27.11.2026</span>
+    </div>
+    <div class="tabgroups">
+      <div class="tabgroup"><span>Operativ</span>
+        <div class="tabs" role="tablist" aria-label="Operative Perspektiven">
+          <button type="button" role="tab" id="tab-disposition" aria-controls="disposition" aria-selected="true">Disposition</button>
+          <button type="button" role="tab" id="tab-fahrer" aria-controls="fahrer" aria-selected="false">Fahrer</button>
+        </div>
+      </div>
+      <div class="tabgroup"><span>Strategisch</span>
+        <div class="tabs" role="tablist" aria-label="Strategische Perspektiven">
+          <button type="button" role="tab" id="tab-geschaeftsfuehrung" aria-controls="geschaeftsfuehrung" aria-selected="false">Geschäftsführung</button>
+          <button type="button" role="tab" id="tab-behoerde" aria-controls="behoerde" aria-selected="false">Behörde</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="persp" id="disposition" role="tabpanel" aria-labelledby="tab-disposition">
+      <div>
+        <p class="eyebrow">Operativ · Disposition</p>
+        <h3>Die Tour prüfen, bevor sie losfährt</h3>
+        <p>Start und Ziel eingeben, ein Label von A bis E mit Konfidenz erhalten. Die auffälligen Stellen stehen als Liste daneben, ein Klick führt in der Karte dorthin. Eine kritische Brücke begrenzt das Label der ganzen Route.</p>
+        <ul class="feat">
+          <li><span class="st live">Läuft heute</span><span>Routenscore mit Label A bis E aus Brücken, Unfällen, Baustellen, Wetter, Geometrie und Gegenlicht</span></li>
+          <li><span class="st live">Läuft heute</span><span>Fahrzeugprüfung nach Höhe, Gewicht, Breite, Länge und Lkw-Verbot aus OpenStreetMap</span></li>
+          <li><span class="st live">Läuft heute</span><span>Pausenplanung nach VO (EG) 561/2006 mit Lkw-Parkplätzen der Autobahn GmbH</span></li>
+          <li><span class="st demo">Beispieldaten</span><span>Automatische Umplanung bei Sperrung oder Fahrermeldung</span></li>
+        </ul>
+      </div>
+      <div class="shots">
+        <img class="shot" src="img/vehicle.jpg" width="1440" height="900" loading="lazy" alt="Fahrzeugprüfung: drei Stellen, an denen ein Sattelzug nicht durchkommt">
+        <img class="shot" src="img/breaks.jpg" width="1440" height="900" loading="lazy" alt="Pausenplanung mit Lkw-Parkplätzen entlang der Route">
+      </div>
+    </div>
+
+    <div class="persp" id="fahrer" role="tabpanel" aria-labelledby="tab-fahrer">
+      <div>
+        <p class="eyebrow">Operativ · Fahrer</p>
+        <h3>Die Stelle sehen, bevor man dort ist</h3>
+        <p>Der Fahrerblick zeigt eine kritische Stelle so, wie sie aus der Kabine aussieht. An der Talbrücke Holledau, A 9, steht die Sonne am 21. Dezember um 10:30 Uhr genau in Fahrtrichtung, 14,6° hoch. Der Blendeindruck ist dargestellt, nicht gemessen.</p>
+        <ul class="feat">
+          <li><span class="st live">Läuft heute</span><span>3D-Fahrerblick Talbrücke Holledau aus DGM1, DOM20 und DOP20, bisher eine Stelle</span></li>
+          <li><span class="st live">Läuft heute</span><span>Gegenlicht-Planer mit Vorschlag für die Abfahrtszeit</span></li>
+          <li><span class="st live">Läuft heute</span><span>Kuppen und Kurven mit Sichtdefizit als Hinweis</span></li>
+          <li><span class="st demo">Beispieldaten</span><span>Fahrer-App: nächste Gefahr, Gefahren melden, SOS, Lenkzeit</span></li>
+        </ul>
+      </div>
+      <div class="shots duo">
+        <img class="shot" src="img/fahrerblick.jpg" width="1200" height="675" loading="lazy" alt="Fahrerblick an der Talbrücke Holledau mit tief stehender Sonne">
+        <div><img class="shot" src="img/fahrer-app.jpg" width="323" height="700" loading="lazy" alt="Prototyp der Fahrer-App"><p class="cap">Prototyp mit Beispieldaten</p></div>
+      </div>
+    </div>
+
+    <div class="persp" id="geschaeftsfuehrung" role="tabpanel" aria-labelledby="tab-geschaeftsfuehrung">
+      <div>
+        <p class="eyebrow">Strategisch · Geschäftsführung</p>
+        <h3>Belegen, was vor der Abfahrt bekannt war</h3>
+        <p>Für die Geschäftsführung zählt der Nachweis gegenüber Kunden und Versicherung. Der Streckenbericht hält Score, Konfidenz, auffällige Stellen und Quellen mit Abrufzeitpunkt fest. Was ein Vorfall kostet, erfragen wir gerade in Kundengesprächen.</p>
+        <ul class="feat">
+          <li><span class="st live">Läuft heute</span><span>Streckenbericht zum Drucken oder als PDF, als Sorgfaltsnachweis</span></li>
+          <li><span class="st live">Läuft heute</span><span>Quellenverzeichnis mit Lizenz und Datenstand je Wert</span></li>
+          <li><span class="st demo">Beispieldaten</span><span>Lagekarte der Flotte mit Fahrzeugprofilen</span></li>
+          <li><span class="st plan">Geplant</span><span>Flottenrisiko über alle Stammrouten, wöchentliche Änderungsmeldung</span></li>
+        </ul>
+      </div>
+      <div class="shots">
+        <img class="shot" src="img/report.jpg" width="900" height="640" loading="lazy" alt="Streckenbericht mit Label, Score und Konfidenz">
+        <div><img class="shot" src="img/flottenzentrale.jpg" width="1400" height="875" loading="lazy" alt="Prototyp der Flottenzentrale"><p class="cap">Prototyp mit Beispieldaten</p></div>
+      </div>
+    </div>
+
+    <div class="persp" id="behoerde" role="tabpanel" aria-labelledby="tab-behoerde">
+      <div>
+        <p class="eyebrow">Strategisch · Behörde</p>
+        <h3>Brückenzustand im Netz, mit dem Verkehr darauf</h3>
+        <p>Das Profil Behörde gewichtet den Bauwerkszustand stärker als das Nutzerrisiko. Die Karte zeigt die Brücken an Bundesfernstraßen mit der amtlichen Zustandsnote. Eine Zustandsnote beschreibt den Erhaltungszustand, nicht die akute Standsicherheit.</p>
+        <ul class="feat">
+          <li><span class="st live">Läuft heute</span><span>Brückenebene: 48.595 von 51.989 Teilbauwerken mit Koordinate und amtlicher Note</span></li>
+          <li><span class="st live">Läuft heute</span><span>Profil Behörde und Ortsbewertung per Klick im Umkreis von 1 km</span></li>
+          <li><span class="st live">Läuft heute</span><span>Nur Brücken, über die die Route führt, nicht überführende</span></li>
+          <li><span class="st plan">Geplant</span><span>Priorisierungsliste für Prüf- und Kontrollschwerpunkte</span></li>
+        </ul>
+      </div>
+      <div class="shots">
+        <img class="shot" src="img/authority.jpg" width="1440" height="900" loading="lazy" alt="Karte im Profil Behörde mit Brücken an Bundesfernstraßen">
+        <p class="cap">Kommunale Brücken fehlen, weil sie in den offenen Bundesdaten nicht enthalten sind.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="video" class="dark">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">In 52 Sekunden</p>
+      <h2>ArgusVisio im Video</h2>
+      <p>Vom Problem über die Route bis zur Fahrzeugprüfung und Pausenplanung. Alle Bilder stammen aus der laufenden Demo.</p>
+      <p class="note">Hochformat für Smartphone und Social Media, ohne Ton.</p>
+    </div>
+    <div class="phone">
+      <video controls playsinline muted preload="none" poster="media/argusvisio-pitch-poster.jpg" width="720" height="1280">
+        <source src="media/argusvisio-pitch.mp4" type="video/mp4">
+        <a href="media/argusvisio-pitch.mp4">Video herunterladen</a>
+      </video>
     </div>
   </div>
 </section>
@@ -79,43 +178,79 @@
     <div class="cards3">
       <div class="card"><h3>Mit Unsicherheit</h3><p>„23 ± 4“ sagt auch, wie belastbar die Datenlage ist. Fehlen Daten, sinkt die Konfidenz.</p></div>
       <div class="card"><h3>Schwächstes Glied</h3><p>Eine kritische Brücke wird nie weggemittelt. Sie begrenzt das Label der ganzen Route.</p></div>
-      <div class="card"><h3>Mit Quelle</h3><p>Jeder Wert führt zu einem amtlichen Datensatz oder zu Echtzeitdaten wie Wetterwarnungen und Baustellenmeldungen.</p></div>
+      <div class="card"><h3>Mit Quelle</h3><p>Jeder Wert führt zu einem amtlichen Datensatz oder zu Echtzeitdaten.</p></div>
     </div>
+    <p class="note" style="margin-top:18px">In einem verbreiteten Kartenlayer weichen rund 80 % der Zustandsnoten von der amtlichen BASt-Datei ab. ArgusVisio rechnet deshalb nur mit der Primärquelle.</p>
   </div>
 </section>
 
-<section class="alt">
-  <div class="wrap split rev">
-    <div class="pair">
-      <img class="shot" src="img/bruecke-3d.jpg" width="1200" height="675" loading="lazy" alt="3D-Szene der Talbrücke Holledau auf der A 9 von außen">
-      <img class="shot" src="img/fahrerblick.jpg" width="1200" height="675" loading="lazy" alt="Fahrerblick aus dem Lkw vor der Talbrücke Holledau mit tief stehender Sonne">
-    </div>
-    <div>
-      <p class="eyebrow">Fahrerblick</p>
-      <h2>Die Stelle sehen, bevor der Fahrer dort ist</h2>
-      <p>Talbrücke Holledau, A 9: Am 21. Dezember um 10:30 Uhr steht die Sonne genau in Fahrtrichtung, 14,6° hoch.</p>
-      <p class="small">Rekonstruiert aus DGM1, DOM20 und DOP20 der Bayerischen Vermessungsverwaltung. Blendeindruck dargestellt, nicht gemessen.</p>
-    </div>
-  </div>
-</section>
-
-<section id="vision">
+<section id="modell" class="alt">
   <div class="wrap">
-    <p class="eyebrow">Vision</p>
-    <h2>Das Lagebild bis in die Fahrerkabine</h2>
-    <p><span class="badge">Prototyp mit Beispieldaten</span></p>
-    <p>Die Flottenzentrale zeigt Fahrzeugprofile und plant bei Sperrungen um. Die Fahrer-App meldet die nächste Gefahr, Rastplätze und die Lenkzeit, und Fahrer können selbst Gefahren melden.</p>
-    <div class="vision">
-      <img class="shot" src="img/flottenzentrale.jpg" width="1400" height="875" loading="lazy" alt="Prototyp der Flottenzentrale mit Lagekarte, Flotte und Fahrzeugprofil">
-      <img class="shot" src="img/fahrer-app.jpg" width="323" height="700" loading="lazy" alt="Prototyp der Fahrer-App mit nächster Gefahr, Rastplatz und Lenkzeit">
+    <p class="eyebrow">Value Proposition Canvas</p>
+    <h2>Was die Disposition einer mittelständischen Spedition gewinnt</h2>
+    <p class="note">Segment: Speditionen und Schwertransport mit 10 bis 200 Fahrzeugen.</p>
+    <div class="vpc">
+      <div class="square">
+        <h3>Wertangebot</h3>
+        <div class="field"><b>Produkte und Dienste</b><ul><li>Routenscore 0 bis 100 mit Label A bis E</li><li>Streckenbericht als PDF mit Quellenverzeichnis</li><li>Konfidenz zu jedem Score</li><li>Fahrzeugprüfung, Geometrie, Gegenlicht-Planer</li></ul></div>
+        <div class="field"><b>Schmerzlinderer</b><ul><li>Brückenzustand und Lkw-Sperrung vor der Abfahrt sichtbar</li><li>Routenbegründung liegt als Dokument vor</li><li>Dünne Datenlage wird erkennbar</li><li>Recherche in mehreren Portalen entfällt</li></ul></div>
+        <div class="field"><b>Gewinnstifter</b><ul><li>Alternativen nach Score und schwächstem Abschnitt vergleichen</li><li>Festgehalten, welche Daten wann vorlagen</li><li>Abfahrtszeit als zusätzlicher Stellhebel</li></ul></div>
+      </div>
+      <div class="circle">
+        <h3>Kundenprofil Disposition</h3>
+        <div class="field"><b>Aufgaben</b><ul><li>Lkw-Routen nach Gewicht und Höhe planen, oft täglich</li><li>Fahrer zu Gefahrenstellen briefen</li><li>Routenwahl gegenüber Kunden und Versicherung erklären</li></ul></div>
+        <div class="field"><b>Probleme</b><ul><li>Lastbeschränkte Brücken und Baustellen fallen erst auf der Strecke auf</li><li>Informationen liegen in mehreren Portalen</li><li>Der Nachweis für die Routenwahl fehlt</li></ul></div>
+        <div class="field"><b>Gewinne</b><ul><li>Routen vorab auf Risiko prüfen, nicht nur auf Zeit und Kosten</li><li>Einheitliches Streckenbriefing</li><li>Dokumentierte Sorgfalt</li></ul></div>
+      </div>
     </div>
   </div>
 </section>
 
-<section id="mitmachen" class="cta">
+<section class="alt" style="border-top:0; padding-top:0">
+  <div class="wrap">
+    <p class="eyebrow">Business Model Canvas</p>
+    <h2>Erst Bericht, dann Abo</h2>
+    <p class="note">Preise und Marktzahlen sind Annahmen und noch nicht am Markt geprüft.</p>
+    <div class="bmc">
+      <div class="kp"><b>Schlüsselpartner</b><ul><li>Datenhalter: BASt, Statistische Ämter, Autobahn GmbH, DWD, Bayerische Vermessungsverwaltung</li><li>Hochschule</li><li>Partner für Hardware und Vertrieb gesucht</li></ul></div>
+      <div class="ka"><b>Schlüsselaktivitäten</b><ul><li>Daten einbinden und aktuell halten</li><li>Kundengespräche</li><li>Streckenberichte erstellen</li></ul></div>
+      <div class="kr"><b>Schlüsselressourcen</b><ul><li>Fusionsmodell mit Konfidenz</li><li>Datenaufbereitung aus Primärquellen</li><li>Öffentliche Demo</li></ul></div>
+      <div class="vp"><b>Wertangebote</b><ul><li>Sicherheitsscore mit Konfidenz und Quelle je Route</li><li>Risikoprüfung vor der Abfahrt</li><li>Dokumentierte Routenbegründung</li><li>Für Behörden eine Grundlage zur Priorisierung</li></ul></div>
+      <div class="cr"><b>Kundenbeziehungen</b><ul><li>Persönlicher Einstieg, danach Selbstbedienung</li><li>Bei Behörden Projekt über eine Studie</li></ul></div>
+      <div class="ch"><b>Kanäle</b><ul><li>Telefon, Besuch, Online-Demo</li><li>Webseite und LinkedIn</li><li>Verbände</li></ul></div>
+      <div class="cs"><b>Kundensegmente</b><ul><li>Speditionen und Schwertransport mit 10 bis 200 Fahrzeugen</li><li>Danach Behörden</li><li>Freier Zugang für Familien und Pendler</li></ul></div>
+      <div class="cost"><b>Kostenstruktur</b><ul><li>Startkapital 5 € für die Domain</li><li>Hosting 20 bis 50 € im Monat <span class="ann">Annahme</span></li><li>Sonst eigene Arbeit</li></ul></div>
+      <div class="rev"><b>Einnahmequellen</b><ul><li>Streckenanalyse 149 € einmalig <span class="ann">Annahme</span></li><li>Flotten-Abo 6 € je Fahrzeug und Monat, mindestens 49 € <span class="ann">Annahme</span></li><li>Behördenlizenz 8.000 bis 25.000 € pro Jahr <span class="ann">Annahme</span></li></ul></div>
+    </div>
+    <p class="note" style="margin-top:16px">Markt Deutschland rund 21 Mio. € pro Jahr, wenn alle passenden Speditionen und Behörden kaufen. Ziel im dritten Jahr rund 285.000 € Umsatz. Beides eigene Schätzungen, keine amtlichen Zahlen.</p>
+  </div>
+</section>
+
+<section id="annahmen">
+  <div class="wrap">
+    <p class="eyebrow">Was Kunden brauchen</p>
+    <h2>Sechs Annahmen, die wir in Gesprächen prüfen</h2>
+    <p class="note">Jedes Gespräch folgt demselben Fragenkatalog. Ziel sind 10 Gespräche bis zum Pitch. Ergebnisse tragen wir hier ein, sobald sie vorliegen.</p>
+    <div class="table-box">
+      <table>
+        <thead><tr><th>Annahme</th><th>Was Kunden demnach brauchen</th><th>Bestätigt, wenn</th><th>Ergebnis</th></tr></thead>
+        <tbody>
+          <tr><td><b>H1</b></td><td>Vorabinformation zu Brücke, Baustelle, Wetter und Unfallstelle</td><td>6 von 10 nennen ein Beispiel mit Kosten</td><td class="open">offen</td></tr>
+          <tr><td><b>H2</b></td><td>Einen Beleg für die Routenwahl, der nicht von Hand entsteht</td><td>5 von 10 nennen es aufwendig</td><td class="open">offen</td></tr>
+          <tr><td><b>H3</b></td><td>Einen Score, der zeigt, wie sicher er ist</td><td>7 von 10 wählen die Variante mit Spanne</td><td class="open">offen</td></tr>
+          <tr><td><b>H6</b></td><td>Einen Preis, der kein Hindernis ist</td><td>weniger als 3 von 10 nennen den Preis</td><td class="open">offen</td></tr>
+          <tr><td><b>H11</b></td><td>Größe und Sicherheit einer Gefahr einschätzen, um sie bewusst zu tragen</td><td>6 von 10, Median Wichtigkeit mindestens 4 von 5</td><td class="open">offen</td></tr>
+          <tr><td><b>H12</b></td><td>Einen schnelleren Weg für Meldungen der Fahrer an nachfolgende Touren</td><td>6 von 10, Median Zufriedenheit höchstens 3 von 5</td><td class="open">offen</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="gespraech" class="cta">
   <div class="wrap">
     <h2>Sie planen Lkw-Touren?</h2>
-    <p>Wir suchen Disponentinnen, Disponenten und Fuhrparkleitungen für ein Gespräch von 25 Minuten über Ihren Alltag. Wir verkaufen nichts. Als Dank erstellen wir Ihnen kostenlos einen Streckenbericht für eine Ihrer Stammrouten.</p>
+    <p style="max-width:760px">Wir suchen Disponentinnen, Disponenten und Fuhrparkleitungen für ein Gespräch von 25 Minuten über Ihren Alltag. Wir verkaufen nichts. Als Dank erstellen wir Ihnen kostenlos einen Streckenbericht für eine Ihrer Stammrouten.</p>
     <a class="btn" href="mailto:argusvisio@outlook.com?subject=Gespr%C3%A4ch%20zur%20Tourenplanung">Gespräch anbieten</a>
     <p style="margin-top:14px">oder direkt an argusvisio@outlook.com</p>
   </div>
@@ -131,6 +266,7 @@
       <div class="card"><h3>Ehab Almasri</h3><p>Produktvision, Prototyp ArgusVisio, Pitch</p></div>
       <div class="card"><h3>Dr.-Ing. Paul Spannaus</h3><p>Mentor: Software, Datenaufbereitung, Methode</p></div>
     </div>
+    <a class="btn primary" href="/argus-demo/">Demo öffnen</a>
   </div>
 </section>
 </main>
@@ -138,13 +274,47 @@
 <footer>
   <div class="wrap cols">
     <div>
-      <p><strong>Datenquellen der Demo:</strong> BASt Brückenstatistik (CC BY 4.0) mit Positionen von Esri Deutschland, Unfallatlas der Statistischen Ämter (dl-de/by-2-0), Autobahn-API der Autobahn GmbH, DWD (GeoNutzV), OpenStreetMap (ODbL), basemap.de (BKG, CC BY 4.0), DGM1, DOM20 und DOP20 der Bayerischen Vermessungsverwaltung (CC BY 4.0).</p>
-      <p>Der Score ist eine Einordnung aus offenen Daten, keine Zusicherung der Gefahrlosigkeit.</p>
+      <p><strong>Datenquellen der Demo:</strong> BASt Brückenstatistik (CC BY 4.0) mit Positionen von Esri Deutschland, Unfallatlas der Statistischen Ämter (dl-de/by-2-0), Autobahn-API der Autobahn GmbH mit Baustellen und Lkw-Parkplätzen, DWD (GeoNutzV), OpenStreetMap mit Durchfahrtsbeschränkungen (ODbL), basemap.de (BKG, CC BY 4.0), DGM1, DOM20 und DOP20 der Bayerischen Vermessungsverwaltung (CC BY 4.0).</p>
+      <p>Der Score ist eine Einordnung aus offenen Daten, keine Zusicherung der Gefahrlosigkeit. Er ersetzt keine Prüfung vor Ort.</p>
     </div>
     <div>
       <p><a href="/argus-demo/">Demo</a><br><a href="impressum.html">Impressum</a><br><a href="datenschutz.html">Datenschutz</a></p>
     </div>
   </div>
 </footer>
+
+<script>
+// Perspective tabs: one panel visible, linkable via #fahrer etc. Without JavaScript all panels show.
+(() => {
+  const tabs = [...document.querySelectorAll('[role="tab"]')];
+  const panels = tabs.map((t) => document.getElementById(t.getAttribute('aria-controls')));
+  const show = (id, focus) => {
+    tabs.forEach((t, i) => {
+      const on = panels[i].id === id;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      panels[i].hidden = !on;
+      if (on && focus) t.focus();
+    });
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => { show(panels[i].id); history.replaceState(null, '', '#' + panels[i].id); });
+    t.addEventListener('keydown', (e) => {
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (d) show(panels[(i + d + tabs.length) % tabs.length].id, true);
+    });
+  });
+  const fromHash = () => {
+    const id = location.hash.slice(1);
+    if (panels.some((p) => p.id === id)) {
+      show(id);
+      document.getElementById('perspektiven').scrollIntoView();
+    }
+  };
+  show(panels[0].id);
+  fromHash();
+  window.addEventListener('hashchange', fromHash);
+})();
+</script>
 </body>
 </html>

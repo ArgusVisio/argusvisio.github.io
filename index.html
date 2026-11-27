@@ -37,7 +37,14 @@
         <span style="background:var(--a)"></span><span style="background:var(--b)"></span><span style="background:var(--c)"></span><span style="background:var(--d)"></span><span style="background:var(--e)"></span>
       </div>
     </div>
-    <img src="img/demo-route.jpg" width="1600" height="1000" alt="Die Demo bewertet die Lkw-Route Hamburg Hafen bis München mit Label E und markiert kritische Brücken auf der Karte">
+    <figure class="hero-clip">
+      <video id="hero-video" autoplay muted loop playsinline preload="auto" poster="img/demo-route.jpg" width="1120" height="700"
+        aria-label="Durchklick der Demo: Profil Logistik, Route Hamburg Hafen nach München, Label E, Fahrzeugprüfung und Pausenplanung">
+        <source src="media/demo-durchklick.mp4" type="video/mp4">
+        <img src="img/demo-route.jpg" width="1600" height="1000" alt="Die Demo bewertet die Lkw-Route Hamburg Hafen bis München mit Label E">
+      </video>
+      <figcaption>Aufnahme aus der laufenden Demo, ohne Ton</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -284,6 +291,14 @@
 </footer>
 
 <script>
+// Hero clip: no autoplay for visitors who prefer reduced motion
+(() => {
+  const v = document.getElementById('hero-video');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const apply = () => { if (still.matches) { v.pause(); v.removeAttribute('autoplay'); v.controls = true; } else { v.play().catch(() => {}); } };
+  apply();
+  still.addEventListener('change', apply);
+})();
 // Perspective tabs: one panel visible, linkable via #fahrer etc. Without JavaScript all panels show.
 (() => {
   const tabs = [...document.querySelectorAll('[role="tab"]')];

@@ -77,7 +77,9 @@ p { margin: 0 0 1em; }
 .hero .lead { font-size: clamp(19px, 2.2vw, 25px); color: #d3dfe6; margin-bottom: 28px; }
 .hero .eyebrow { color: var(--teal); }
 .hero .btn.ghost { color: #fff; border-color: var(--teal); margin-left: 8px; }
-.hero img { border-radius: 14px; box-shadow: 0 24px 60px rgba(0,0,0,.4); }
+.hero-clip { margin: 0; }
+.hero-clip video { width: 100%; aspect-ratio: 8 / 5; object-fit: cover; border-radius: 14px; box-shadow: 0 24px 60px rgba(0,0,0,.4); background: #0b1820; }
+.hero-clip figcaption { margin-top: 10px; font-size: 13px; color: #a7b6bd; }
 .grades { display: flex; gap: 5px; margin-top: 28px; }
 .grades span { width: 40px; height: 8px; border-radius: 2px; }
 @media (max-width: 860px) { .hero .wrap { grid-template-columns: 1fr; } .hero { padding: 48px 0; } .hero .btn.ghost { margin: 10px 0 0; } }

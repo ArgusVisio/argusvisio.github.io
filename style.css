@@ -187,3 +187,15 @@ footer .cols { display: grid; grid-template-columns: 2fr 1fr; gap: 32px; }
 .legal { max-width: 760px; padding: 48px 20px 72px; }
 .legal h1 { font-size: 34px; }
 .legal h2 { font-size: 22px; margin-top: 1.6em; }
+
+/* driver app use cases */
+.split.top { align-items: start; margin-top: 20px; }
+.checks { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+.checks li { padding-left: 28px; position: relative; }
+.checks li::before { content: ''; position: absolute; left: 0; top: .45em; width: 14px; height: 8px; border-left: 3px solid var(--petrol); border-bottom: 3px solid var(--petrol); transform: rotate(-45deg); }
+.ucs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 32px; }
+@media (max-width: 960px) { .ucs { grid-template-columns: 1fr; } }
+.uc { margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.uc video { width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; background: #0b1820; }
+.uc figcaption { font-size: .95rem; }
+.actions { margin-top: 24px; }
